@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-ONE FIRE AND SAFETY | Industrial Fire Protection & Safety Engineering</title>
+  <meta name="description" content="A-ONE FIRE AND SAFETY - Turnkey fire fighting systems, hydrant & sprinkler networks, fire extinguishers, chemical earthing, and Fire NOC compliance in Bulandshahr & Uttar Pradesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #140c07;
+      --bg-secondary: #1e120b;
+      --bg-card: #27170e;
+      --bg-card-hover: #311d12;
+      --gold: #d4af37;
+      --gold-light: #f3d474;
+      --gold-dark: #aa841e;
+      --text-main: #f8f3eb;
+      --text-muted: #cbbba3;
+      --border: rgba(212, 175, 55, 0.25);
+      --border-strong: rgba(212, 175, 55, 0.55);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background: #0d0704;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .top-bar strong {
+      color: var(--gold-light);
+    }
+
+    .top-bar a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 12px;
+    }
+
+    .top-bar a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(20, 12, 7, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #140c07;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #140c07 !important;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section with Background Photo */
+    .hero {
+      position: relative;
+      padding: 95px 6% 85px;
+      background:
+        linear-gradient(95deg, rgba(20, 12, 7, 0.95) 45%, rgba(20, 12, 7, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.85rem;
+      line-height: 1.18;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #140c07;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(20, 12, 7, 0.7);
+      color: var(--gold-light);
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      font-size: 0.94rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #1f8f49;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.94rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-wa:hover {
+      background: #25a856;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      border-radius: 6px;
+    }
+
+    .hero-card {
+      background: rgba(39, 23, 14, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      color: var(--gold-light);
+      font-size: 1.18rem;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      padding: 8px 0;
+      color: var(--text-main);
+      font-size: 0.93rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .check-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check-icon {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Trust Metrics Bar */
+    .metrics {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 6%;
+    }
+
+    .metrics-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .metric-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+    }
+
+    .metric-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 78px 6%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.15rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      color: var(--gold-light);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 230px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(13, 7, 4, 0.92));
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Leadership */
+    .leader-card {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #140c07;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .role-pill {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .leader-phone {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .leader-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .info-panel, .form-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+    }
+
+    .info-row {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .contact-person-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .contact-person-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(20, 12, 7, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .contact-person-item span {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .contact-person-item strong {
+      color: var(--gold-light);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #140c07;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .map-frame {
+      margin-top: 34px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d0704;
+      border-top: 1px solid var(--border);
+      padding: 46px 6% 26px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    /* Floating Action Buttons */
+    .float-bar {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-float {
+      background: #25d366;
+      color: #0b1f12;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .call-float {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #140c07;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover, .call-float:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 14px;
+        gap: 12px;
+      }
+      nav.active {
+        display: flex;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div><strong>GSTIN/UIN:</strong> 09DOGPK2140E2Z7 &nbsp;|&nbsp; Gulaothi, Bulandshahr (U.P.)</div>
+    <div>
+      <span>CEO Mohsin Khan:</span>
+      <a href="tel:+919997778174">+91 99977 78174</a>
+      <a href="https://wa.me/919997778174" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="#" class="brand-wrap">
+      <div class="brand-icon">A1</div>
+      <div class="brand-text">
+        <span class="brand-title">A-ONE FIRE AND SAFETY</span>
+        <span class="brand-sub">Fire Protection &amp; Engineering</span>
+      </div>
+    </a>
+    <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('active')">☰ Menu</button>
+    <nav id="mainNav">
+      <a href="#services">Services</a>
+      <a href="#products">Equipment</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get Quote</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">ISI Standards &bull; Fire NOC Compliance &bull; Turnkey Execution</span>
+        <h1>Industrial &amp; Commercial <span>Fire Protection</span> You Can Trust</h1>
+        <p>
+          A-ONE FIRE AND SAFETY delivers end-to-end fire fighting system installations, hydrant &amp; sprinkler networks, certified fire extinguishers, chemical earthing, and Fire NOC documentation across Bulandshahr and Uttar Pradesh.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">📋 Request Free Quote</a>
+          <a href="tel:+919997778174" class="btn-secondary">📞 Call CEO: +91 99977 78174</a>
+          <a href="#products" class="btn-secondary">🧯 View Equipment</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Why Partner With A-ONE FIRE AND SAFETY?</h3>
+        <ul class="check-list">
+          <li><span class="check-icon">✓</span> Complete Turnkey Hydrant, Riser &amp; Sprinkler Projects</li>
+          <li><span class="check-icon">✓</span> Fire NOC Portal &amp; Compliance Documentation Support</li>
+          <li><span class="check-icon">✓</span> ISI-Marked Fire Extinguishers &amp; On-Site Refilling</li>
+          <li><span class="check-icon">✓</span> Industrial Chemical Earthing &amp; Alarm Integration</li>
+          <li><span class="check-icon">✓</span> Annual Maintenance Contracts (AMC) &amp; Rapid Support</li>
+        </ul>
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://wa.me/919997778174?text=Hello%20A-ONE%20FIRE%20AND%20SAFETY%2C%20I%20want%20to%20book%20a%20site%20inspection." target="_blank" rel="noopener" class="btn-wa btn-sm" style="flex: 1;">💬 Book Site Visit</a>
+          <a href="#leadership" class="btn-secondary btn-sm" style="flex: 1;">👥 Meet Our Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights -->
+  <div class="metrics">
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <h4>Turnkey</h4>
+        <p>Design to Commissioning</p>
+      </div>
+      <div class="metric-item">
+        <h4>ISI / NBC</h4>
+        <p>Compliant Safety Standards</p>
+      </div>
+      <div class="metric-item">
+        <h4>Fire NOC</h4>
+        <p>Complete Approval Assistance</p>
+      </div>
+      <div class="metric-item">
+        <h4>AMC &amp; Refill</h4>
+        <p>Scheduled Maintenance Support</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-tag">What We Do</span>
+      <h2>Core Fire Engineering Services</h2>
+      <p>Comprehensive fire protection solutions engineered for factories, warehouses, hospitals, schools, and commercial complexes.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-icon">🚒</div>
+          <h3>Fire Fighting System Installation</h3>
+          <p>Complete pipeline fabrication, main &amp; jockey pump room setup, diesel engine pumps, and pressure testing for industrial plants and buildings.</p>
+          <div class="card-actions">
+            <a href="https://wa.me/919997778174?text=Hello%2C%20I%20need%20a%20quote%20for%20Fire%20Fighting%20System%20Installation." target="_blank" rel="noopener" class="btn-primary btn-sm">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-icon">💧</div>
+          <h3>Hydrant &amp; Sprinkler Networks</h3>
+          <p>Internal &amp; external wet riser hydrants, courtyard hydrants, hose reel drums, and automatic temperature-activated sprinkler systems.</p>
+          <div class="card-actions">
+            <a href="https://wa.me/919997778174?text=Hello%2C%20I%20need%20a%20quote%20for%20Hydrant%20%26%20Sprinkler%20Networks." target="_blank" rel="noopener" class="btn-primary btn-sm">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-icon">📋</div>
+          <h3>Fire NOC &amp; Safety Audits</h3>
+          <p>End-to-end documentation, layout compliance guidance, and liaison assistance for obtaining and renewing Fire Safety NOCs.</p>
+          <div class="card-actions">
+            <a href="https://wa.me/919997778174?text=Hello%2C%20I%20need%20assistance%20with%20Fire%20NOC%20%26%20Compliance." target="_blank" rel="noopener" class="btn-primary btn-sm">Get NOC Help</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-icon">⚡</div>
+          <h3>Chemical Earthing Systems</h3>
+          <p>Low-resistance copper/GI bonded chemical earthing electrodes to safeguard industrial machinery and electrical panels from surges.</p>
+          <div class="card-actions">
+            <a href="https://wa.me/919997778174?text=Hello%2C%20I%20need%20a%20quote%20for%20Chemical%20Earthing%20Systems." target="_blank" rel="noopener" class="btn-primary btn-sm">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-icon">🔔</div>
+          <h3>Fire Alarm &amp; Detection</h3>
+          <p>Addressable &amp; conventional fire alarm panels, optical smoke detectors, heat detectors, manual call points, and high-decibel hooters.</p>
+          <div class="card-actions">
+            <a href="https://wa.me/919997778174?text=Hello%2C%20I%20need%20a%20quote%20for%20Fire%20Alarm%20%26%20Detection." target="_blank" rel="noopener" class="btn-primary btn-sm">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-icon">🛠️</div>
+          <h3>AMC &amp; Extinguisher Refilling</h3>
+          <p>Preventive Annual Maintenance Contracts, hydraulic pressure testing (HPT), and certified refilling of all fire extinguisher types.</p>
+          <div class="card-actions">
+            <a href="https://wa.me/919997778174?text=Hello%2C%20I%20need%20AMC%20or%20Fire%20Extinguisher%20Refilling%20service." target="_blank" rel="noopener" class="btn-primary btn-sm">Book Refilling</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section with Photos & Action Buttons -->
+  <div class="section-alt" id="products">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Safety Equipment</span>
+        <h2>Certified Fire Safety Products</h2>
+        <p>Supply and installation of heavy-duty fire fighting hardware and personal protective gear.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=800&q=80" alt="Fire Extinguishers ABC CO2 Foam" loading="lazy" />
+          <div class="card-body">
+            <span class="product-tag">ABC &bull; CO2 &bull; Foam &bull; Clean Agent</span>
+            <h3>Fire Extinguishers</h3>
+            <p>Portable and trolley-mounted extinguishers (2 kg to 75 kg) suited for Class A, B, C, and electrical fires with wall brackets and pressure gauges.</p>
+            <div class="card-actions">
+              <a href="https://wa.me/919997778174?text=Hello%20A-ONE%20FIRE%20AND%20SAFETY%2C%20please%20share%20rates%20for%20Fire%20Extinguishers." target="_blank" rel="noopener" class="btn-primary btn-sm">Get Price List</a>
+              <a href="tel:+919997778174" class="btn-secondary btn-sm">Call Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1584467541268-b040f83be3fd?auto=format&fit=crop&w=800&q=80" alt="Fire Hydrant Valves and RRL Hoses" loading="lazy" />
+          <div class="card-body">
+            <span class="product-tag">Gunmetal &bull; Stainless Steel</span>
+            <h3>Hydrant Valves &amp; RRL Hoses</h3>
+            <p>Single/double outlet landing valves, Type-A &amp; Type-B RRL delivery hoses, short branch pipes, hose boxes, and swinging hose reels.</p>
+            <div class="card-actions">
+              <a href="https://wa.me/919997778174?text=Hello%20A-ONE%20FIRE%20AND%20SAFETY%2C%20please%20share%20rates%20for%20Hydrant%20Valves%20%26%20Hoses." target="_blank" rel="noopener" class="btn-primary btn-sm">Get Price List</a>
+              <a href="tel:+919412806981" class="btn-secondary btn-sm">Call Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Industrial Safety PPE and Fire Alarms" loading="lazy" />
+          <div class="card-body">
+            <span class="product-tag">Industrial Grade</span>
+            <h3>Signage, Alarms &amp; Safety PPE</h3>
+            <p>Auto-glow emergency exit signs, smoke detectors, fire buckets with stands, safety helmets, fire blankets, and reflective jackets.</p>
+            <div class="card-actions">
+              <a href="https://wa.me/919997778174?text=Hello%20A-ONE%20FIRE%20AND%20SAFETY%2C%20please%20share%20rates%20for%20Safety%20PPE%20%26%20Alarms." target="_blank" rel="noopener" class="btn-primary btn-sm">Get Price List</a>
+              <a href="tel:+919149363735" class="btn-secondary btn-sm">Call Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Photo Gallery Section -->
+  <section class="section" id="gallery">
+    <div class="section-header">
+      <span class="section-tag">Work &amp; Equipment Showcase</span>
+      <h2>Fire Protection Gallery</h2>
+      <p>Glimpse of industrial fire safety systems, hydrant setups, and certified protection equipment.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="Industrial Fire Hydrant Setup" loading="lazy" />
+        <div class="gallery-caption">Industrial Hydrant &amp; Riser Line</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80" alt="Fire Sprinkler Piping System" loading="lazy" />
+        <div class="gallery-caption">Automatic Sprinkler Network</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Fire Safety Inspection and Control Panel" loading="lazy" />
+        <div class="gallery-caption">Pump Room &amp; Control Panel Setup</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=800&q=80" alt="Factory Fire Protection Compliance" loading="lazy" />
+        <div class="gallery-caption">Factory &amp; Warehouse Safety Audits</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Section with Updated Phone Numbers & Buttons -->
+  <div class="section-alt" id="leadership">
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Management</span>
+        <h2>Our Leadership Team</h2>
+        <p>Connect directly with our CEO and Managing Directors for project consultations and quotations.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card leader-card">
+          <div class="avatar">MK</div>
+          <span class="role-pill">Chief Executive Officer (CEO)</span>
+          <h3>Mohsin Khan</h3>
+          <span class="leader-phone">+91 99977 78174</span>
+          <p>Spearheading turnkey fire protection engineering, technical compliance, and industrial project execution.</p>
+          <div class="leader-btns">
+            <a href="tel:+919997778174" class="btn-primary btn-sm">📞 Call CEO</a>
+            <a href="https://wa.me/919997778174?text=Hello%20Mohsin%20Khan%20(CEO%2C%20A-ONE%20FIRE%20AND%20SAFETY)%2C%20I%20would%20like%20to%20discuss%20a%20fire%20safety%20project." target="_blank" rel="noopener" class="btn-wa btn-sm">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="card leader-card">
+          <div class="avatar">AK</div>
+          <span class="role-pill">Managing Director (MD)</span>
+          <h3>Asif Khan</h3>
+          <span class="leader-phone">+91 94128 06981</span>
+          <p>Leading field operations, equipment procurement, quality assurance, and site commissioning.</p>
+          <div class="leader-btns">
+            <a href="tel:+919412806981" class="btn-primary btn-sm">📞 Call MD</a>
+            <a href="https://wa.me/919412806981?text=Hello%20Asif%20Khan%20(MD%2C%20A-ONE%20FIRE%20AND%20SAFETY)%2C%20I%20would%20like%20to%20discuss%20a%20fire%20safety%20requirement." target="_blank" rel="noopener" class="btn-wa btn-sm">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="card leader-card">
+          <div class="avatar">FA</div>
+          <span class="role-pill">Managing Director (MD)</span>
+          <h3>Fareed Ali</h3>
+          <span class="leader-phone">+91 91493 63735</span>
+          <p>Overseeing client partnerships, commercial strategy, and ongoing AMC service operations.</p>
+          <div class="leader-btns">
+            <a href="tel:+919149363735" class="btn-primary btn-sm">📞 Call MD</a>
+            <a href="https://wa.me/919149363735?text=Hello%20Fareed%20Ali%20(MD%2C%20A-ONE%20FIRE%20AND%20SAFETY)%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener" class="btn-wa btn-sm">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-tag">Get In Touch</span>
+      <h2>Contact A-ONE FIRE AND SAFETY</h2>
+      <p>Request a quotation, schedule a site visit, or connect directly with our leadership team.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-panel">
+        <div class="info-row">
+          <div class="info-label">Registered Firm Name</div>
+          <div class="info-value"><strong>A-ONE FIRE AND SAFETY</strong></div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">GSTIN / UIN</div>
+          <div class="info-value"><strong>09DOGPK2140E2Z7</strong></div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">Direct Leadership Contacts</div>
+          <div class="contact-person-list">
+            <div class="contact-person-item">
+              <span><strong>Mohsin Khan (CEO):</strong> +91 99977 78174</span>
+              <div>
+                <a href="tel:+919997778174" class="btn-primary btn-sm">Call</a>
+                <a href="https://wa.me/919997778174" target="_blank" rel="noopener" class="btn-wa btn-sm">WhatsApp</a>
+              </div>
+            </div>
+            <div class="contact-person-item">
+              <span><strong>Asif Khan (MD):</strong> +91 94128 06981</span>
+              <div>
+                <a href="tel:+919412806981" class="btn-primary btn-sm">Call</a>
+                <a href="https://wa.me/919412806981" target="_blank" rel="noopener" class="btn-wa btn-sm">WhatsApp</a>
+              </div>
+            </div>
+            <div class="contact-person-item">
+              <span><strong>Fareed Ali (MD):</strong> +91 91493 63735</span>
+              <div>
+                <a href="tel:+919149363735" class="btn-primary btn-sm">Call</a>
+                <a href="https://wa.me/919149363735" target="_blank" rel="noopener" class="btn-wa btn-sm">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">Office &amp; Unit Address</div>
+          <div class="info-value">
+            Opp. Jindal Factory, Post Chaprawat, Gulaothi,<br />
+            Unit of Khasra No. 14, Bulandshahr Gulaothi Road, NH-34,<br />
+            Near New LYF Hospital, Post Chaprawat, Gulaothi, Sengra,<br />
+            Bulandshahr, Uttar Pradesh – 203408
+          </div>
+          <div style="margin-top: 12px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Chaprawat+Gulaothi+Bulandshahr+Uttar+Pradesh+203408" target="_blank" rel="noopener" class="btn-secondary btn-sm">📍 Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <h3 style="color: var(--gold-light); margin-bottom: 18px;">Send Quick Inquiry</h3>
+        <form onsubmit="sendWhatsAppInquiry(event)">
+          <div class="form-group">
+            <label for="custName">Full Name / Company Name *</label>
+            <input type="text" id="custName" placeholder="e.g., Rahul Sharma / ABC Industries" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Mobile Number *</label>
+            <input type="tel" id="custPhone" placeholder="e.g., +91 98XXXXXXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="custRecipient">Send Inquiry To</label>
+            <select id="custRecipient">
+              <option value="919997778174">Mohsin Khan (CEO) — +91 99977 78174</option>
+              <option value="919412806981">Asif Khan (MD) — +91 94128 06981</option>
+              <option value="919149363735">Fareed Ali (MD) — +91 91493 63735</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custService">Service / Product Required</label>
+            <select id="custService">
+              <option value="Fire Fighting System Installation">Fire Fighting System Installation</option>
+              <option value="Hydrant & Sprinkler System">Hydrant &amp; Sprinkler System</option>
+              <option value="Fire Extinguishers / Refilling">Fire Extinguishers / Refilling</option>
+              <option value="Fire NOC & Compliance Support">Fire NOC &amp; Compliance Support</option>
+              <option value="Chemical Earthing / Fire Alarm">Chemical Earthing / Fire Alarm</option>
+              <option value="Annual Maintenance Contract (AMC)">Annual Maintenance Contract (AMC)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custMsg">Project Details / Location *</label>
+            <textarea id="custMsg" rows="3" placeholder="Tell us your site location and requirement..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">💬 Send Inquiry on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-frame">
+      <iframe
+        title="A-ONE FIRE AND SAFETY Location Map"
+        src="https://maps.google.com/maps?q=Chaprawat%2C%20Gulaothi%2C%20Bulandshahr%2C%20Uttar%20Pradesh%20203408&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--gold-light); font-size: 1.1rem;">A-ONE FIRE AND SAFETY</strong>
+        <p style="margin-top: 6px; font-size: 0.88rem; max-width: 440px;">
+          Opp. Jindal Factory, Unit of Khasra No. 14, NH-34, Near New LYF Hospital, Post Chaprawat, Gulaothi, Sengra, Bulandshahr, U.P. – 203408
+        </p>
+      </div>
+      <div>
+        <strong style="color: var(--gold-light);">GSTIN / UIN</strong>
+        <p style="margin-top: 6px; font-size: 0.92rem;">09DOGPK2140E2Z7</p>
+      </div>
+      <div>
+        <strong style="color: var(--gold-light);">Quick Actions</strong>
+        <div style="margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="tel:+919997778174" class="btn-primary btn-sm">Call CEO</a>
+          <a href="https://wa.me/919997778174" target="_blank" rel="noopener" class="btn-wa btn-sm">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 A-ONE FIRE AND SAFETY. All Rights Reserved.</span>
+      <span>CEO: Mohsin Khan (+91 99977 78174) &bull; MD: Asif Khan (+91 94128 06981) &bull; MD: Fareed Ali (+91 91493 63735)</span>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Action Buttons -->
+  <div class="float-bar">
+    <a class="call-float" href="tel:+919997778174">📞 Call CEO</a>
+    <a class="wa-float" href="https://wa.me/919997778174?text=Hello%20A-ONE%20FIRE%20AND%20SAFETY%2C%20I%20would%20like%20to%20inquire%20about%20fire%20safety%20services." target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    function sendWhatsAppInquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const recipient = document.getElementById('custRecipient').value;
+      const service = document.getElementById('custService').value;
+      const msg = document.getElementById('custMsg').value.trim();
+      const text = `Hello A-ONE FIRE AND SAFETY,%0A*Name/Company:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Details:* ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/${recipient}?text=${text}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
