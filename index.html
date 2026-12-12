@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-ONE FIRE AND SAFETY | Complete Fire Protection & Safety Solutions</title>
+  <style>
+    :root {
+      --bg-dark: #1c110a;
+      --bg-card: #29190f;
+      --gold: #d4af37;
+      --gold-light: #f0cf65;
+      --text-main: #f7f1e5;
+      --text-muted: #cbbba0;
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(24, 14, 8, 0.96);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 75px 6%;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(45, 25, 12, 0.95), rgba(28, 17, 10, 1));
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 740px;
+      margin: 0 auto 26px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1c110a;
+      font-weight: 700;
+      padding: 12px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold-light);
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 6%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 38px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .team-role {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #1c110a;
+      background: var(--gold);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* Contact / Inquiry */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .contact-item {
+      margin-top: 12px;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .contact-item strong {
+      color: var(--gold-light);
+    }
+
+    .phone-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--gold);
+    }
+
+    .phone-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .map-container {
+      margin-top: 28px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+      background: #160d07;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 6%;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: #140c07;
+    }
+
+    footer .gst {
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+      nav a {
+        margin-left: 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">A-ONE FIRE AND SAFETY</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>A-ONE FIRE AND SAFETY — Complete Fire Protection Solutions</h1>
+    <p>
+      Professional fire fighting system installation, hydrant and sprinkler networks, fire extinguisher supply &amp; refilling,
+      chemical earthing, and Fire NOC compliance support for industrial, commercial, and residential properties across Bulandshahr &amp; Uttar Pradesh.
+    </p>
+    <div class="btn-group">
+      <a href="#contact" class="btn-gold">Get Free Quote</a>
+      <a href="tel:+919412806981" class="btn-outline">Call Now: +91 94128 06981</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Our Core Services</h2>
+    <p class="section-sub">End-to-end fire safety installation, maintenance, and compliance</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Fire Fighting Installation</h3>
+        <p>Turnkey installation of fire pipelines, pump rooms, fire alarm systems, and safety networks for factories, offices, and warehouses.</p>
+      </div>
+      <div class="card">
+        <h3>Hydrant &amp; Sprinkler Systems</h3>
+        <p>Design, supply, testing, and commissioning of wet/dry riser hydrants, hose reels, and automatic sprinkler systems.</p>
+      </div>
+      <div class="card">
+        <h3>Fire NOC &amp; AMC Support</h3>
+        <p>Annual Maintenance Contracts (AMC), chemical earthing, and complete documentation assistance for Fire NOC approvals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <h2 class="section-title">Fire Safety Products</h2>
+    <p class="section-sub">ISI-marked equipment for workplaces, industries, and homes</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Fire Extinguishers</h3>
+        <p>ABC Dry Powder, CO2, Clean Agent, Water, and Foam fire extinguishers in all capacities with timely refilling service.</p>
+      </div>
+      <div class="card">
+        <h3>Hose Reels &amp; Hydrant Valves</h3>
+        <p>Heavy-duty RRL delivery hoses, single/double landing valves, branch pipes, and swinging hose reel drums.</p>
+      </div>
+      <div class="card">
+        <h3>Fire Alarms &amp; Safety Gear</h3>
+        <p>Smoke detectors, manual call points, hooters, glow-in-the-dark exit signages, and personal protective equipment (PPE).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <h2 class="section-title">Our Leadership</h2>
+    <p class="section-sub">Committed to industrial safety, quality execution, and reliable service</p>
+    <div class="grid">
+      <div class="card">
+        <span class="team-role">CEO</span>
+        <h3>Mohsin Khan</h3>
+        <p>Leading project execution, fire protection engineering, and client compliance solutions.</p>
+      </div>
+      <div class="card">
+        <span class="team-role">Managing Director (MD)</span>
+        <h3>Asif Khan</h3>
+        <p>Overseeing operations, industrial supply chain, and turnkey site management.</p>
+      </div>
+      <div class="card">
+        <span class="team-role">Managing Director (MD)</span>
+        <h3>Fareed Ali</h3>
+        <p>Managing client relations, business development, and safety maintenance contracts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact A-ONE FIRE AND SAFETY</h2>
+    <p class="section-sub">Reach out for site visits, quotations, and bulk orders</p>
+    <div class="contact-box">
+      <div>
+        <h3 style="color: var(--gold-light); margin-bottom: 8px;">A-ONE FIRE AND SAFETY</h3>
+        <div class="contact-item">
+          <strong>GSTIN / UIN:</strong> 09DOGPK2140E2Z7
+        </div>
+        <div class="contact-item phone-links">
+          <strong>Contact Numbers:</strong><br />
+          <a href="tel:+919412806981">+91 94128 06981</a> |
+          <a href="tel:+919997778174">+91 99977 78174</a> |
+          <a href="tel:+919149363735">+91 91493 63735</a>
+        </div>
+        <div class="contact-item">
+          <strong>Office / Unit Address:</strong><br />
+          Opp. Jindal Factory, Post Chaprawat, Gulaothi,<br />
+          Unit of Khasra No. 14, Bulandshahr Gulaothi Road, NH-34,<br />
+          Near New LYF Hospital, Post Chaprawat, Gulaothi, Sengra,<br />
+          Bulandshahr, Uttar Pradesh – 203408
+        </div>
+        <div style="margin-top: 18px;">
+          <a href="https://wa.me/919412806981?text=Hello%20A-ONE%20FIRE%20AND%20SAFETY%2C%20I%20need%20a%20quotation%20for%20fire%20safety%20work." target="_blank" rel="noopener" class="btn-outline">Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <form onsubmit="sendWhatsAppInquiry(event)">
+        <input type="text" id="custName" placeholder="Your Name / Company Name" required />
+        <input type="tel" id="custPhone" placeholder="Your Phone Number" required />
+        <textarea id="custMsg" rows="4" placeholder="Your Requirement (Extinguishers, Hydrant, Sprinkler, Refilling, Fire NOC...)" required></textarea>
+        <button type="submit" class="btn-gold">Send Inquiry via WhatsApp</button>
+      </form>
+    </div>
+
+    <div class="map-container">
+      <iframe
+        title="A-ONE FIRE AND SAFETY Location - Gulaothi, Bulandshahr"
+        src="https://maps.google.com/maps?q=Chaprawat%2C%20Gulaothi%2C%20Bulandshahr%2C%20Uttar%20Pradesh%20203408&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="gst">A-ONE FIRE AND SAFETY | GSTIN/UIN: 09DOGPK2140E2Z7</div>
+    <div>&copy; 2026 A-ONE FIRE AND SAFETY. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function sendWhatsAppInquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const msg = document.getElementById('custMsg').value.trim();
+      const text = `Hello A-ONE FIRE AND SAFETY,%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ARequirement: ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/919412806981?text=${text}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
