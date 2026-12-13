@@ -1966,6 +1966,86 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   runNocCalculator();
 });
+    function getElByIds(ids) {
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el) return el;
+  }
+  return null;
+}
+
+function runNocCalculator() {
+  const catEl = getElByIds(['calcBuildingType', 'nocCategory']);
+  const areaEl = getElByIds(['calcAreaSqft', 'nocArea']);
+  const floorEl = getElByIds(['calcFloors', 'nocFloors']);
+  const outEl = getElByIds(['calcRecList', 'nocResultList', 'nocRecommendations']);
+
+  const area = Math.max(0, parseFloat(areaEl ? areaEl.value : 0) || 0);
+  const category = String(catEl ? catEl.value : 'industrial').toLowerCase();
+  const floors = String(floorEl ? floorEl.value : 'ground').toLowerCase();
+
+  const recs = [
+    'ISI-Marked ABC & CO2 Fire Extinguishers (Placement as per layout)',
+    'Fire Alarm Control Panel, Smoke/Heat Detectors & Hooter',
+    'Copper/GI Chemical Earthing & Fire Exit Signage',
+    'Fire NOC Documentation & U.P. Fire Portal Liaison'
+  ];
+
+  const ids = ['w8', 'w9', 'w13', 'w14', 'w15', 'w16', 'w17', 'w18'];
+
+  if (
+    area >= 5000 ||
+    /industrial|warehouse|godown|cold|commercial|hotel|banquet/.test(category) ||
+    /high|g\+3|g \+ 3|multi/.test(floors)
+  ) {
+    recs.unshift(
+      'Main Electric, Diesel & Jockey Fire Pump Room Setup',
+      'MS C-Class Hydrant Ring Main, Landing Valves, RRL Hoses & Hose Reels',
+      'Automatic Sprinkler Network & Installation Control Valve (ICV)'
+    );
+    ids.unshift('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7');
+  }
+
+  window.lastNocRecommendedIds = Array.from(new Set(ids));
+
+  if (outEl) {
+    outEl.innerHTML = recs.map(r => `<li>✔ ${r}</li>`).join('');
+  }
+}
+
+function autoSelectNocWorks() {
+  runNocCalculator();
+  const ids = window.lastNocRecommendedIds || ['w1', 'w2', 'w3', 'w8', 'w9', 'w13', 'w14', 'w18'];
+  if (typeof workState === 'object' && workState !== null) {
+    ids.forEach(id => {
+      if (workState[id]) {
+        workState[id].selected = true;
+        if (!workState[id].qty || workState[id].qty < 1) workState[id].qty = 1;
+      }
+    });
+  }
+  if (typeof renderChecklist === 'function') {
+    renderChecklist();
+  }
+  const boqSec = document.getElementById('quotation-builder');
+  if (boqSec) boqSec.scrollIntoView({ behavior: 'smooth' });
+}
+
+function applyCalculatorToQuote() {
+  autoSelectNocWorks();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  ['calcBuildingType', 'nocCategory', 'calcAreaSqft', 'nocArea', 'calcFloors', 'nocFloors'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('change', runNocCalculator);
+      el.addEventListener('input', runNocCalculator);
+    }
+  });
+  runNocCalculator();
+});
+>
 </script>
 </body>
 </html>
