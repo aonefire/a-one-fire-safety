@@ -1887,21 +1887,23 @@ function generateExcelAndWhatsApp(sendWhatsApp) {
     window.open('https://wa.me/' + recipientPhone + '?text=' + encodeURIComponent(msg), '_blank');
   }
 }
-</script>
-</body>
-</html>
-</script>
-</body>
-</html>
+function getElByIds(ids) {
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el) return el;
+  }
+  return null;
+}
+
 function runNocCalculator() {
-  const catEl = document.getElementById('nocCategory');
-  const areaEl = document.getElementById('nocArea');
-  const floorEl = document.getElementById('nocFloors');
-  const outEl = document.getElementById('nocResultList') || document.getElementById('nocRecommendations');
+  const catEl = getElByIds(['calcBuildingType', 'nocCategory']);
+  const areaEl = getElByIds(['calcAreaSqft', 'nocArea']);
+  const floorEl = getElByIds(['calcFloors', 'nocFloors']);
+  const outEl = getElByIds(['calcRecList', 'nocResultList', 'nocRecommendations']);
 
   const area = Math.max(0, parseFloat(areaEl ? areaEl.value : 0) || 0);
-  const category = catEl ? catEl.value : 'industrial';
-  const floors = floorEl ? floorEl.value : 'ground';
+  const category = String(catEl ? catEl.value : 'industrial').toLowerCase();
+  const floors = String(floorEl ? floorEl.value : 'ground').toLowerCase();
 
   const recs = [
     'ISI-Marked ABC & CO2 Fire Extinguishers (Placement as per layout)',
@@ -1910,15 +1912,22 @@ function runNocCalculator() {
     'Fire NOC Documentation & U.P. Fire Portal Liaison'
   ];
 
-  if (area >= 5000 || category === 'industrial' || category === 'warehouse' || floors === 'highrise') {
+  const ids = ['w8', 'w9', 'w13', 'w14', 'w15', 'w16', 'w17', 'w18'];
+
+  if (
+    area >= 5000 ||
+    /industrial|warehouse|godown|cold|commercial|hotel|banquet/.test(category) ||
+    /high|g\+3|g \+ 3|multi/.test(floors)
+  ) {
     recs.unshift(
       'Main Electric, Diesel & Jockey Fire Pump Room Setup',
       'MS C-Class Hydrant Ring Main, Landing Valves, RRL Hoses & Hose Reels',
       'Automatic Sprinkler Network & Installation Control Valve (ICV)'
     );
+    ids.unshift('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7');
   }
 
-  window.lastNocRecommendedIds = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'w11', 'w14', 'w15', 'w16', 'w17', 'w18'];
+  window.lastNocRecommendedIds = Array.from(new Set(ids));
 
   if (outEl) {
     outEl.innerHTML = recs.map(r => `<li>✔ ${r}</li>`).join('');
@@ -1927,8 +1936,8 @@ function runNocCalculator() {
 
 function autoSelectNocWorks() {
   runNocCalculator();
+  const ids = window.lastNocRecommendedIds || ['w1', 'w2', 'w3', 'w8', 'w9', 'w13', 'w14', 'w18'];
   if (typeof workState === 'object' && workState !== null) {
-    const ids = window.lastNocRecommendedIds || ['w1', 'w2', 'w5', 'w6', 'w9', 'w11', 'w14', 'w15', 'w18'];
     ids.forEach(id => {
       if (workState[id]) {
         workState[id].selected = true;
@@ -1943,8 +1952,12 @@ function autoSelectNocWorks() {
   if (boqSec) boqSec.scrollIntoView({ behavior: 'smooth' });
 }
 
+function applyCalculatorToQuote() {
+  autoSelectNocWorks();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
-  ['nocCategory', 'nocArea', 'nocFloors'].forEach(id => {
+  ['calcBuildingType', 'nocCategory', 'calcAreaSqft', 'nocArea', 'calcFloors', 'nocFloors'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener('change', runNocCalculator);
@@ -1953,3 +1966,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   runNocCalculator();
 });
+</script>
+</body>
+</html>
