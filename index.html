@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-ONE FIRE AND SAFETY | Premier Industrial Fire Protection & Safety Engineering</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #b91c1c;
+      --accent-dark: #991b1b;
+      --accent-soft: #fef2f2;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .topbar a { color: #fca5a5; text-decoration: none; font-weight: 600; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-success { background: var(--ok); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 36px 16px; }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-size: 1.55rem; margin-bottom: 8px; }
+    h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat-card, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    label { display: block; font-size: 0.86rem; font-weight: 700; margin-top: 12px; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(185, 28, 28, 0.25);
+      border-color: var(--accent);
+    }
+
+    .rec-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .rec-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .work-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .work-left { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 280px; }
+    .work-left input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); }
+    .work-controls { display: flex; align-items: center; gap: 8px; }
+    .work-controls input[type="number"] { width: 82px; padding: 6px 8px; }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #fecaca;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 230px;
+      border: 0;
+      border-radius: 8px;
+      margin-top: 10px;
+      background: #e2e8f0;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 16px;
+      margin-top: 40px;
+      font-size: 0.88rem;
+    }
+    footer a { color: #fca5a5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <strong>GSTIN/UIN:</strong> 09DOGPK2140E2Z7 &nbsp;|&nbsp;
+        <strong>Branches:</strong> Gulaothi (Bulandshahr) &amp; Mini Bypass, Bareilly
+      </div>
+      <div>
+        CEO Mohsin Khan: <a href="tel:+919997778174">+91 99977 78174</a> &nbsp;|&nbsp;
+        <a href="https://wa.me/919997778174" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-badge">A1</span>
+        <div>
+          <div class="brand-title">A-ONE FIRE AND SAFETY</div>
+          <div class="brand-sub">INDUSTRIAL FIRE PROTECTION ENGINEERS</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#noc-calculator">NOC Calculator</a>
+        <a href="#quotation-builder">Select Work (BOQ)</a>
+        <a href="#services">Services</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Branches</a>
+        <a class="btn btn-primary btn-sm" href="#quotation-builder">📊 Excel Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="pill">🔥 ISI CERTIFIED • FIRE NOC COMPLIANCE • TURNKEY PROJECTS</span>
+      <h1>Premier Industrial Fire Protection &amp; Safety Engineering</h1>
+      <p class="muted">
+        End-to-end fire fighting installations, hydrant &amp; sprinkler networks, ISI-marked extinguishers, chemical earthing, and Fire NOC approvals across Bulandshahr, Bareilly, and Uttar Pradesh.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quotation-builder">📊 Select Work &amp; Download Excel</a>
+        <a class="btn btn-outline" href="#noc-calculator">🧮 Check NOC Needs</a>
+        <a class="btn btn-outline" href="tel:+919997778174">📞 +91 99977 78174</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>2 Active Branches</h3>
+          <p class="muted">Gulaothi (Bulandshahr) &amp; Mini Bypass, Bareilly</p>
+        </div>
+        <div class="stat-card">
+          <h3>ISI / NBC Aligned</h3>
+          <p class="muted">Compliant Fire Safety Engineering &amp; BOQs</p>
+        </div>
+        <div class="stat-card">
+          <h3>Fire NOC Support</h3>
+          <p class="muted">Documentation &amp; U.P. Fire Portal Liaison</p>
+        </div>
+        <div class="stat-card">
+          <h3>24/7 AMC &amp; Refilling</h3>
+          <p class="muted">Testing, Maintenance &amp; Extinguisher Refill</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="noc-calculator" style="margin-top: 36px;">
+      <h2>Fire NOC &amp; System Requirement Calculator</h2>
+      <p class="muted">Select building category, covered area, and floors to see recommended fire protection systems and auto-load them into your Excel BOQ.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Premise &amp; Area Details</h3>
+          <label for="calcBuildingType">Building / Premise Category</label>
+          <select id="calcBuildingType">
+            <option value="industrial">Industrial Factory / Manufacturing Unit</option>
+            <option value="warehouse">Warehouse / Cold Storage / Godown</option>
+            <option value="hospital">Hospital / Nursing Home / Clinic</option>
+            <option value="school">School / College / Educational Institute</option>
+            <option value="commercial">Commercial Complex / Hotel / Banquet</option>
+          </select>
+
+          <label for="calcAreaSqft">Total Covered Area (in Sq. Ft.)</label>
+          <input id="calcAreaSqft" type="number" min="0" step="100" value="15000" />
+
+          <label for="calcFloors">Number of Floors</label>
+          <select id="calcFloors">
+            <option value="g+1">G + 1 / G + 2 Floors</option>
+            <option value="ground">Ground Floor Only</option>
+            <option value="high">G + 3 or Above (High-Rise / Multi-Storey)</option>
+          </select>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="autoSelectNocWorks()">
+              ⚡ Auto-Select Recommended Works in Excel Quote
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📋 Recommended Fire Safety Setup</h3>
+          <p class="muted" style="font-size: 0.85rem;">Final Fire NOC requirements depend on U.P. Fire Service norms, occupancy risk, and building height.</p>
+          <ul id="calcRecList" class="rec-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotation-builder" style="margin-top: 36px;">
+      <h2>Select Required Fire Safety Work (Excel BOQ Builder)</h2>
+      <p class="muted">Choose items or add custom requirements, set quantities, download a formatted Excel (<code>.xlsx</code>) file, and send details via WhatsApp.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="filter-row" id="categoryFilters">
+            <button type="button" class="btn btn-outline btn-sm filter-btn active" data-cat="all" onclick="setWorkFilter('all', this)">All Works</button>
+            <button type="button" class="btn btn-outline btn-sm filter-btn" data-cat="hydrant" onclick="setWorkFilter('hydrant', this)">Hydrant &amp; Sprinkler</button>
+            <button type="button" class="btn btn-outline btn-sm filter-btn" data-cat="extinguisher" onclick="setWorkFilter('extinguisher', this)">Extinguishers</button>
+            <button type="button" class="btn btn-outline btn-sm filter-btn" data-cat="alarm" onclick="setWorkFilter('alarm', this)">Alarm &amp; Earthing</button>
+            <button type="button" class="btn btn-outline btn-sm filter-btn" data-cat="noc" onclick="setWorkFilter('noc', this)">Fire NOC &amp; AMC</button>
+          </div>
+
+          <input id="workSearch" type="text" placeholder="🔍 Search work (e.g., Pump, Hydrant, Sprinkler, CO2, NOC)..." oninput="renderChecklist()" />
+
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);">
+            <h3>➕ Add Custom Work Item</h3>
+            <label for="customWorkName">Work Description</label>
+            <input id="customWorkName" type="text" placeholder="e.g., Underground Fire Water Tank 50,000 Ltr / Custom Piping" />
+            <div class="two-col" style="margin-top: 0; gap: 10px;">
+              <div>
+                <label for="customWorkUnit">Unit</label>
+                <input id="customWorkUnit" type="text" value="Nos" />
+              </div>
+              <div>
+                <label for="customWorkQty">Qty</label>
+                <input id="customWorkQty" type="number" min="1" value="1" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top: 10px;" onclick="addCustomWork()">+ Add to List</button>
+          </div>
+
+          <div id="workChecklist" style="margin-top: 16px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="summary-bar">
+            <div>
+              <strong id="selectedCountLabel">0 Works Selected</strong>
+              <div class="muted" style="font-size: 0.8rem;">Excel downloads automatically; attach it when WhatsApp opens.</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetWorkSelection()">Reset</button>
+          </div>
+
+          <label for="clientName">Your Name / Company Name *</label>
+          <input id="clientName" type="text" placeholder="e.g., Sharma Industries" />
+
+          <label for="clientPhone">Your Mobile Number *</label>
+          <input id="clientPhone" type="tel" placeholder="e.g., +91 98XXXXXXXX" />
+
+          <label for="quoteRecipient">Send Excel Quotation To</label>
+          <select id="quoteRecipient">
+            <option value="919997778174|Mohsin Khan (CEO)">Mohsin Khan (CEO) — +91 99977 78174</option>
+            <option value="919412806981|Asif Khan (MD)">Asif Khan (MD) — +91 94128 06981</option>
+            <option value="919149363735|Fareed Ali (MD)">Fareed Ali (MD) — +91 91493 63735</option>
+          </select>
+
+          <label for="quoteBranch">Select Nearest Branch</label>
+          <select id="quoteBranch">
+            <option value="main">Main Branch (GST) — Gulaothi, Bulandshahr (203408)</option>
+            <option value="bareilly">2nd Branch — Mini Bypass, Bareilly (243004)</option>
+          </select>
+
+          <label for="quoteNote">Site Location / Extra Note (Optional)</label>
+          <textarea id="quoteNote" rows="2" placeholder="e.g., Bulandshahr / Sikandrabad / Bareilly Industrial Area"></textarea>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-success" onclick="exportExcelAndWhatsApp()">
+              📊 Download Excel (.xlsx) &amp; Send on WhatsApp
+            </button>
+            <button type="button" class="btn btn-outline" onclick="exportExcelOnly()">
+              📥 Download Excel File Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="margin-top: 36px;">
+      <h2>Core Fire Engineering Services</h2>
+      <div class="three-col">
+        <div class="card">
+          <h3>🚒 Fire Fighting System Installation</h3>
+          <p class="muted">Main electric, standby diesel, and jockey pump room setup, MS/GI pipeline fabrication, and hydro-testing.</p>
+        </div>
+        <div class="card">
+          <h3>💧 Hydrant &amp; Sprinkler Networks</h3>
+          <p class="muted">Internal &amp; external hydrants, landing valves, RRL hoses, hose reels, and automatic sprinkler systems.</p>
+        </div>
+        <div class="card">
+          <h3>📋 Fire NOC &amp; Compliance Audits</h3>
+          <p class="muted">Complete documentation, layout compliance support, and U.P. Fire NOC clearance assistance.</p>
+        </div>
+        <div class="card">
+          <h3>⚡ Chemical Earthing Systems</h3>
+          <p class="muted">Maintenance-free copper/GI bonded chemical earthing for industrial panels and safety equipment.</p>
+        </div>
+        <div class="card">
+          <h3>🔔 Fire Alarm &amp; Detection</h3>
+          <p class="muted">Fire alarm control panels, smoke/heat detectors, manual call points, and hooters.</p>
+        </div>
+        <div class="card">
+          <h3>🛠️ AMC &amp; Extinguisher Refilling</h3>
+          <p class="muted">Annual Maintenance Contracts, hydraulic testing, and ISI-marked ABC, CO2, Foam &amp; Clean Agent refilling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" style="margin-top: 36px;">
+      <h2>Our Leadership Team</h2>
+      <div class="three-col">
+        <div class="card">
+          <span class="pill">CEO</span>
+          <h3>Mohsin Khan</h3>
+          <p class="muted">+91 99977 78174 • Turnkey engineering, Fire NOC &amp; industrial projects.</p>
+          <div class="hero-actions">
+            <a class="btn btn-outline btn-sm" href="tel:+919997778174">📞 Call</a>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/919997778174" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="pill">MANAGING DIRECTOR</span>
+          <h3>Asif Khan</h3>
+          <p class="muted">+91 94128 06981 • Field execution, equipment sourcing &amp; commissioning.</p>
+          <div class="hero-actions">
+            <a class="btn btn-outline btn-sm" href="tel:+919412806981">📞 Call</a>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/919412806981" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="pill">MANAGING DIRECTOR</span>
+          <h3>Fareed Ali</h3>
+          <p class="muted">+91 91493 63735 • Client partnerships, commercial quotes &amp; AMC support.</p>
+          <div class="hero-actions">
+            <a class="btn btn-outline btn-sm" href="tel:+919149363735">📞 Call</a>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/919149363735" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top: 36px;">
+      <h2>Branches &amp; Direct Contact</h2>
+      <p class="muted"><strong>Registered Firm:</strong> A-ONE FIRE AND SAFETY &nbsp;|&nbsp; <strong>GSTIN/UIN:</strong> 09DOGPK2140E2Z7</p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>1. Main Branch (GST Registered) — Gulaothi, Bulandshahr</h3>
+          <p class="muted">Opp. Jindal Factory, Post Chaprawat, Gulaothi, Unit of Khasra No. 14, Bulandshahr–Gulaothi Road, NH-34, Near New LYF Hospital, Sengra, Bulandshahr, U.P. – 203408</p>
+          <iframe
+            class="map-frame"
+            title="Main Branch Gulaothi Bulandshahr Map"
+            src="https://maps.google.com/maps?q=Gulaothi%2C%20Bulandshahr%2C%20Uttar%20Pradesh%20203408&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="hero-actions">
+            <a class="btn btn-outline btn-sm" href="https://maps.app.goo.gl/P8SFWJsMwCnobWDn7" target="_blank" rel="noopener noreferrer">📍 Open Main Branch Map</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Second Branch — Mini Bypass, Bareilly</h3>
+          <p class="muted">Mini Bypass, Bareilly, Uttar Pradesh – 243004</p>
+          <iframe
+            class="map-frame"
+            title="2nd Branch Mini Bypass Bareilly Map"
+            src="https://maps.google.com/maps?q=Mini%20Bypass%2C%20Bareilly%2C%20Uttar%20Pradesh%20243004&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="hero-actions">
+            <a class="btn btn-outline btn-sm" href="https://maps.app.goo.gl/XmT8hQYLt839fbsG9?g_st=iw" target="_blank" rel="noopener noreferrer">📍 Open Bareilly Branch Map</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Quick Direct Message</h3>
+        <div class="two-col" style="margin-top: 0;">
+          <div>
+            <label for="quickName">Full Name / Company Name *</label>
+            <input id="quickName" type="text" placeholder="e.g., Rahul Sharma / ABC Industries" />
+          </div>
+          <div>
+            <label for="quickPhone">Mobile Number *</label>
+            <input id="quickPhone" type="tel" placeholder="e.g., +91 98XXXXXXXX" />
+          </div>
+        </div>
+        <div class="two-col" style="margin-top: 0;">
+          <div>
+            <label for="quickBranch">Select Nearest Branch</label>
+            <select id="quickBranch">
+              <option value="main">Main Branch (GST) — Gulaothi, Bulandshahr (203408)</option>
+              <option value="bareilly">2nd Branch — Mini Bypass, Bareilly (243004)</option>
+            </select>
+          </div>
+          <div>
+            <label for="quickRecipient">Send Inquiry To</label>
+            <select id="quickRecipient">
+              <option value="919997778174|Mohsin Khan (CEO)">Mohsin Khan (CEO) — +91 99977 78174</option>
+              <option value="919412806981|Asif Khan (MD)">Asif Khan (MD) — +91 94128 06981</option>
+              <option value="919149363735|Fareed Ali (MD)">Fareed Ali (MD) — +91 91493 63735</option>
+            </select>
+          </div>
+        </div>
+        <label for="quickReq">Primary Requirement</label>
+        <select id="quickReq">
+          <option value="Fire Fighting System Installation">Fire Fighting System Installation</option>
+          <option value="Hydrant & Sprinkler System">Hydrant &amp; Sprinkler System</option>
+          <option value="Fire Extinguishers / Refilling">Fire Extinguishers / Refilling</option>
+          <option value="Fire NOC & Compliance Support">Fire NOC &amp; Compliance Support</option>
+          <option value="Chemical Earthing / Fire Alarm">Chemical Earthing / Fire Alarm</option>
+          <option value="Annual Maintenance Contract (AMC)">Annual Maintenance Contract (AMC)</option>
+        </select>
+
+        <label for="quickNote">Site Location / Notes *</label>
+        <textarea id="quickNote" rows="2" placeholder="Tell us your site location and requirement..."></textarea>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="sendQuickWhatsApp()">💬 Send Message on WhatsApp</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="topbar-inner">
+      <div>
+        <strong>A-ONE FIRE AND SAFETY</strong> • GSTIN/UIN: 09DOGPK2140E2Z7<br />
+        Main Branch: Opp. Jindal Factory, Post Chaprawat, Gulaothi, Unit of Khasra No. 14, NH-34, Near New LYF Hospital, Sengra, Bulandshahr, U.P. – 203408<br />
+        2nd Branch: Mini Bypass, Bareilly, U.P. – 243004
+      </div>
+      <div>
+        © 2026 A-ONE FIRE AND SAFETY. All Rights Reserved.<br />
+        CEO: Mohsin Khan (+91 99977 78174) • MD: Asif Khan (+91 94128 06981) • MD: Fareed Ali (+91 91493 63735)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BRANCH_INFO = {
+      main: {
+        name: 'Main Branch (GST) — Gulaothi, Bulandshahr (203408)',
+        address: 'Opp. Jindal Factory, Post Chaprawat, Gulaothi, Unit of Khasra No. 14, Bulandshahr–Gulaothi Road, NH-34, Near New LYF Hospital, Sengra, Bulandshahr, U.P. – 203408',
+        mapUrl: 'https://maps.app.goo.gl/P8SFWJsMwCnobWDn7'
+      },
+      bareilly: {
+        name: '2nd Branch — Mini Bypass, Bareilly (243004)',
+        address: 'Mini Bypass, Bareilly, Uttar Pradesh – 243004',
+        mapUrl: 'https://maps.app.goo.gl/XmT8hQYLt839fbsG9?g_st=iw'
+      }
+    };
+
+    const CATALOG = [
+      { id: 'w1', cat: 'hydrant', name: 'Main Electric Fire Pump Setup', unit: 'Set', qty: 1 },
+      { id: 'w2', cat: 'hydrant', name: 'Standby Diesel Engine Fire Pump Setup', unit: 'Set', qty: 1 },
+      { id: 'w3', cat: 'hydrant', name: 'Jockey Pump Setup', unit: 'Set', qty: 1 },
+      { id: 'w4', cat: 'hydrant', name: 'MS C-Class Hydrant Ring Main Piping', unit: 'Rmt', qty: 100 },
+      { id: 'w5', cat: 'hydrant', name: 'Single/Double Hydrant Landing Valve & Hose Box', unit: 'Nos', qty: 4 },
+      { id: 'w6', cat: 'hydrant', name: 'RRL Delivery Hose (15m) & Swinging Hose Reel Drum', unit: 'Set', qty: 4 },
+      { id: 'w7', cat: 'hydrant', name: 'Automatic Sprinkler Network & Installation Control Valve (ICV)', unit: 'Lot', qty: 1 },
+      { id: 'w8', cat: 'extinguisher', name: 'ABC Powder Fire Extinguisher (ISI Marked)', unit: 'Nos', qty: 6 },
+      { id: 'w9', cat: 'extinguisher', name: 'CO2 Fire Extinguisher (ISI Marked)', unit: 'Nos', qty: 2 },
+      { id: 'w10', cat: 'extinguisher', name: 'Mechanical Foam / Clean Agent Extinguisher', unit: 'Nos', qty: 2 },
+      { id: 'w11', cat: 'extinguisher', name: 'Fire Extinguisher Refilling & Hydraulic Testing', unit: 'Nos', qty: 10 },
+      { id: 'w12', cat: 'extinguisher', name: 'Fire Buckets with Stand & Safety Signage', unit: 'Set', qty: 2 },
+      { id: 'w13', cat: 'alarm', name: 'Fire Alarm Control Panel (FACP)', unit: 'Nos', qty: 1 },
+      { id: 'w14', cat: 'alarm', name: 'Smoke / Heat Detectors, MCP & Hooters', unit: 'Nos', qty: 8 },
+      { id: 'w15', cat: 'alarm', name: 'Copper / GI Chemical Earthing Pit', unit: 'Nos', qty: 2 },
+      { id: 'w16', cat: 'noc', name: 'Fire NOC Documentation & Drawing Compliance', unit: 'Job', qty: 1 },
+      { id: 'w17', cat: 'noc', name: 'U.P. Fire Portal Liaison & Inspection Support', unit: 'Job', qty: 1 },
+      { id: 'w18', cat: 'noc', name: 'Annual Maintenance Contract (AMC)', unit: 'Year', qty: 1 }
+    ];
+
+    const workState = {};
+    CATALOG.forEach(item => {
+      workState[item.id] = {
+        id: item.id,
+        cat: item.cat,
+        name: item.name,
+        unit: item.unit,
+        qty: item.qty,
+        selected: false
+      };
+    });
+
+    let activeCategoryFilter = 'all';
+
+    function getBranchData(val = '') {
+      const s = String(val || '').toLowerCase();
+      return (s.includes('bareilly') || s.includes('2nd')) ? BRANCH_INFO.bareilly : BRANCH_INFO.main;
+    }
+
+    function getWhatsAppBranchBlock(val = '') {
+      const b = getBranchData(val);
+      return `\n*Branch:* ${b.name}\n*Address:* ${b.address}\n*Location Pin:* ${b.mapUrl}`;
+    }
+
+    function runNocCalculator() {
+      const catEl = document.getElementById('calcBuildingType');
+      const areaEl = document.getElementById('calcAreaSqft');
+      const floorEl = document.getElementById('calcFloors');
+      const outEl = document.getElementById('calcRecList');
+
+      const area = Math.max(0, parseFloat(areaEl ? areaEl.value : 0) || 0);
+      const category = String(catEl ? catEl.value : 'industrial').toLowerCase();
+      const floors = String(floorEl ? floorEl.value : 'ground').toLowerCase();
+
+      const recs = [
+        'ISI-Certified ABC, CO2 & Clean Agent Fire Extinguishers with Strategic Placement',
+        'Intelligent Fire Alarm Control Panel, Optical Smoke/Heat Detectors & Hooters',
+        'Maintenance-Free Copper/GI Chemical Earthing & Photoluminescent Exit Signage',
+        'Complete Fire NOC Documentation, Layout Compliance & U.P. Fire Portal Liaison'
+      ];
+
+      const ids = ['w8', 'w9', 'w13', 'w14', 'w15', 'w16', 'w17', 'w18'];
+
+      const needsHeavy =
+        area >= 5000 ||
+        /industrial|warehouse|godown|cold|commercial|hotel|banquet/.test(category) ||
+        /high|g\+3|g \+ 3|multi/.test(floors);
+
+      if (needsHeavy) {
+        recs.unshift(
+          'Main Electric, Standby Diesel & Jockey Fire Pump Room Engineering',
+          'MS C-Class Hydrant Ring Main, Landing Valves, RRL Hoses & Hose Reels',
+          'Automatic Sprinkler Network & Installation Control Valve (ICV) Setup'
+        );
+        ids.unshift('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7');
+      }
+
+      window.lastNocRecommendedIds = Array.from(new Set(ids));
+
+      if (outEl) {
+        outEl.innerHTML = recs.map(r => `<li>✔ <strong>${r}</strong></li>`).join('');
+      }
+    }
+
+    function autoSelectNocWorks() {
+      runNocCalculator();
+      const ids = window.lastNocRecommendedIds || ['w1', 'w2', 'w3', 'w8', 'w9', 'w13', 'w14', 'w18'];
+      ids.forEach(id => {
+        if (workState[id]) {
+          workState[id].selected = true;
+          if (!workState[id].qty || workState[id].qty < 1) workState[id].qty = 1;
+        }
+      });
+      renderChecklist();
+      const boq = document.getElementById('quotation-builder');
+      if (boq) boq.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setWorkFilter(cat, btnEl) {
+      activeCategoryFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderChecklist();
+    }
+
+    function toggleWork(id, checked) {
+      if (workState[id]) workState[id].selected = Boolean(checked);
+      updateSelectedCount();
+    }
+
+    function updateWorkQty(id, qtyVal) {
+      if (workState[id]) {
+        const q = Math.max(1, parseInt(qtyVal, 10) || 1);
+        workState[id].qty = q;
+      }
+    }
+
+    function addCustomWork() {
+      const nameInput = document.getElementById('customWorkName');
+      const unitInput = document.getElementById('customWorkUnit');
+      const qtyInput = document.getElementById('customWorkQty');
+      const name = (nameInput ? nameInput.value : '').trim();
+      const unit = (unitInput ? unitInput.value : 'Nos').trim() || 'Nos';
+      const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1, 10) || 1);
+
+      if (!name) {
+        alert('Please enter a custom work description.');
+        return;
+      }
+
+      const customId = 'custom_' + Date.now();
+      workState[customId] = {
+        id: customId,
+        cat: 'noc',
+        name,
+        unit,
+        qty,
+        selected: true
+      };
+
+      if (nameInput) nameInput.value = '';
+      if (qtyInput) qtyInput.value = '1';
+      renderChecklist();
+    }
+
+    function resetWorkSelection() {
+      Object.keys(workState).forEach(id => {
+        workState[id].selected = false;
+      });
+      renderChecklist();
+    }
+
+    function updateSelectedCount() {
+      const count = Object.values(workState).filter(w => w.selected).length;
+      const lbl = document.getElementById('selectedCountLabel');
+      if (lbl) lbl.textContent = `${count} Work${count === 1 ? '' : 's'} Selected`;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('workChecklist');
+      if (!container) return;
+
+      const q = ((document.getElementById('workSearch') || {}).value || '').trim().toLowerCase();
+      const items = Object.values(workState).filter(item => {
+        const matchCat = activeCategoryFilter === 'all' || item.cat === activeCategoryFilter;
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.unit.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!items.length) {
+        container.innerHTML = '<p class="muted">No matching work items found.</p>';
+        updateSelectedCount();
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="work-item">
+          <div class="work-left">
+            <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleWork('${item.id}', this.checked)" />
+            <div>
+              <strong>${item.name}</strong>
+              <div class="muted" style="font-size: 0.78rem;">Unit: ${item.unit}</div>
+            </div>
+          </div>
+          <div class="work-controls">
+            <span class="muted" style="font-size: 0.8rem;">Qty:</span>
+            <input type="number" min="1" value="${item.qty}" onchange="updateWorkQty('${item.id}', this.value)" />
+          </div>
+        </div>
+      `).join('');
+
+      updateSelectedCount();
+    }
+
+    function buildExcelWorkbook(clientName, clientPhone, note) {
+      const selected = Object.values(workState).filter(w => w.selected);
+      if (!selected.length) {
+        alert('Please select at least one fire safety work item first.');
+        return null;
+      }
+      if (!clientName || !clientPhone) {
+        alert('Please enter your Name / Company Name and Mobile Number.');
+        return null;
+      }
+
+      const rows = selected.map((item, idx) => ({
+        'S.No.': idx + 1,
+        'Work Description': item.name,
+        'Unit': item.unit,
+        'Quantity': item.qty,
+        'Client / Company': clientName,
+        'Mobile': clientPhone,
+        'Site / Note': note || '-'
+      }));
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'BOQ Quotation');
+      const safeFileName = `AONE_Fire_Quotation_${clientName.replace(/[^a-zA-Z0-9_-]/g, '_')}.xlsx`;
+      XLSX.writeFile(wb, safeFileName);
+      return selected;
+    }
+
+    function exportExcelOnly() {
+      const name = ((document.getElementById('clientName') || {}).value || '').trim();
+      const phone = ((document.getElementById('clientPhone') || {}).value || '').trim();
+      const note = ((document.getElementById('quoteNote') || {}).value || '').trim();
+      buildExcelWorkbook(name, phone, note);
+    }
+
+    function exportExcelAndWhatsApp() {
+      const name = ((document.getElementById('clientName') || {}).value || '').trim();
+      const phone = ((document.getElementById('clientPhone') || {}).value || '').trim();
+      const recipientRaw = ((document.getElementById('quoteRecipient') || {}).value || '919997778174|Mohsin Khan (CEO)');
+      const branchVal = ((document.getElementById('quoteBranch') || {}).value || 'main');
+      const note = ((document.getElementById('quoteNote') || {}).value || '').trim();
+
+      const selected = buildExcelWorkbook(name, phone, note);
+      if (!selected) return;
+
+      const [waNumber, recipientName] = recipientRaw.split('|');
+      const lines = selected.map((w, i) => `${i + 1}. ${w.name} — ${w.qty} ${w.unit}`).join('\n');
+
+      const msg = [
+        `*A-ONE FIRE AND SAFETY — Quotation Request*`,
+        `To: ${recipientName}`,
+        `Client/Company: ${name}`,
+        `Mobile: ${phone}`,
+        note ? `Site/Note: ${note}` : '',
+        `\n*Selected Works:*`,
+        lines,
+        getWhatsAppBranchBlock(branchVal),
+        `\n_(Downloaded Excel BOQ ready to attach)_`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function sendQuickWhatsApp() {
+      const name = ((document.getElementById('quickName') || {}).value || '').trim();
+      const phone = ((document.getElementById('quickPhone') || {}).value || '').trim();
+      const branchVal = ((document.getElementById('quickBranch') || {}).value || 'main');
+      const recipientRaw = ((document.getElementById('quickRecipient') || {}).value || '919997778174|Mohsin Khan (CEO)');
+      const req = ((document.getElementById('quickReq') || {}).value || 'Fire Fighting System Installation');
+      const note = ((document.getElementById('quickNote') || {}).value || '').trim();
+
+      if (!name || !phone || !note) {
+        alert('Please fill Name/Company, Mobile Number, and Site Location / Notes.');
+        return;
+      }
+
+      const [waNumber, recipientName] = recipientRaw.split('|');
+      const msg = [
+        `*A-ONE FIRE AND SAFETY — Direct Inquiry*`,
+        `To: ${recipientName}`,
+        `Name/Company: ${name}`,
+        `Mobile: ${phone}`,
+        `Requirement: ${req}`,
+        `Site/Notes: ${note}`,
+        getWhatsAppBranchBlock(branchVal)
+      ].join('\n');
+
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      ['calcBuildingType', 'calcAreaSqft', 'calcFloors'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', runNocCalculator);
+          el.addEventListener('input', runNocCalculator);
+        }
+      });
+      runNocCalculator();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
