@@ -1893,3 +1893,63 @@ function generateExcelAndWhatsApp(sendWhatsApp) {
 </script>
 </body>
 </html>
+function runNocCalculator() {
+  const catEl = document.getElementById('nocCategory');
+  const areaEl = document.getElementById('nocArea');
+  const floorEl = document.getElementById('nocFloors');
+  const outEl = document.getElementById('nocResultList') || document.getElementById('nocRecommendations');
+
+  const area = Math.max(0, parseFloat(areaEl ? areaEl.value : 0) || 0);
+  const category = catEl ? catEl.value : 'industrial';
+  const floors = floorEl ? floorEl.value : 'ground';
+
+  const recs = [
+    'ISI-Marked ABC & CO2 Fire Extinguishers (Placement as per layout)',
+    'Fire Alarm Control Panel, Smoke/Heat Detectors & Hooter',
+    'Copper/GI Chemical Earthing & Fire Exit Signage',
+    'Fire NOC Documentation & U.P. Fire Portal Liaison'
+  ];
+
+  if (area >= 5000 || category === 'industrial' || category === 'warehouse' || floors === 'highrise') {
+    recs.unshift(
+      'Main Electric, Diesel & Jockey Fire Pump Room Setup',
+      'MS C-Class Hydrant Ring Main, Landing Valves, RRL Hoses & Hose Reels',
+      'Automatic Sprinkler Network & Installation Control Valve (ICV)'
+    );
+  }
+
+  window.lastNocRecommendedIds = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'w11', 'w14', 'w15', 'w16', 'w17', 'w18'];
+
+  if (outEl) {
+    outEl.innerHTML = recs.map(r => `<li>✔ ${r}</li>`).join('');
+  }
+}
+
+function autoSelectNocWorks() {
+  runNocCalculator();
+  if (typeof workState === 'object' && workState !== null) {
+    const ids = window.lastNocRecommendedIds || ['w1', 'w2', 'w5', 'w6', 'w9', 'w11', 'w14', 'w15', 'w18'];
+    ids.forEach(id => {
+      if (workState[id]) {
+        workState[id].selected = true;
+        if (!workState[id].qty || workState[id].qty < 1) workState[id].qty = 1;
+      }
+    });
+  }
+  if (typeof renderChecklist === 'function') {
+    renderChecklist();
+  }
+  const boqSec = document.getElementById('quotation-builder');
+  if (boqSec) boqSec.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  ['nocCategory', 'nocArea', 'nocFloors'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('change', runNocCalculator);
+      el.addEventListener('input', runNocCalculator);
+    }
+  });
+  runNocCalculator();
+});
