@@ -1774,4 +1774,61 @@
               setWorkSelected(w.id, e.target.checked);
               return;
             }
-            setWorkSelected(w.id, !workState[w.
+            setWorkSelected(w.id, !workState[w.id].selected);
+        });
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!state.selected;
+
+        const info = document.createElement('div');
+        info.className = 'work-item-info';
+        const title = document.createElement('div');
+        title.className = 'work-item-name';
+        title.textContent = (typeof currentLang !== 'undefined' && currentLang === 'hi' && w.hi) ? w.hi : w.name;
+        info.appendChild(title);
+
+        const qtyInput = document.createElement('input');
+        qtyInput.type = 'number';
+        qtyInput.min = '1';
+        qtyInput.value = state.qty || w.defaultQty || 1;
+        qtyInput.className = 'work-qty-input';
+        qtyInput.addEventListener('input', function() {
+          workState[w.id].qty = Math.max(1, parseInt(this.value, 10) || 1);
+        });
+
+        div.appendChild(cb);
+        div.appendChild(info);
+        div.appendChild(qtyInput);
+        container.appendChild(div);
+      });
+  }
+
+  function setWorkSelected(id, isSelected) {
+    if (!workState[id]) return;
+    workState[id].selected = !!isSelected;
+    renderChecklist();
+  }
+
+  function filterCategory(cat, btn) {
+    activeCategory = cat || 'all';
+    document.querySelectorAll('.cat-tab').forEach(t => {
+      t.classList.toggle('active', btn ? t === btn : (t.dataset.cat === activeCategory || t.dataset.category === activeCategory));
+    });
+    renderChecklist();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('workSearchInput')?.addEventListener('input', renderChecklist);
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      if (!tab.getAttribute('onclick')) {
+        tab.addEventListener('click', function() {
+          filterCategory(this.dataset.cat || this.dataset.category || 'all', this);
+        });
+      }
+    });
+    renderChecklist();
+  });
+</script>
+</body>
+</html>
