@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1829,6 +1829,67 @@
     });
     renderChecklist();
   });
+
+function clearAllWorks() { Object.keys(workState).forEach(id => { workState[id].selected = false; }); renderChecklist(); }
+
+function generateExcelAndWhatsApp(sendWhatsApp) {
+  if (typeof XLSX === 'undefined') {
+    alert('Excel library failed to load. Please refresh the page and try again.');
+    return;
+  }
+  const selectedItems = predefinedWorks
+    .filter(w => workState[w.id] && workState[w.id].selected)
+    .map(w => ({
+      cat: w.cat || 'general',
+      name: (typeof currentLang !== 'undefined' && currentLang === 'hi' && w.hi) ? w.hi : w.name,
+      unit: w.unit || 'Nos.',
+      qty: Number(workState[w.id].qty) > 0 ? Number(workState[w.id].qty) : (w.defaultQty || 1)
+    }));
+  if (selectedItems.length === 0) {
+    alert('Please select at least one work item or add a custom item first.');
+    return;
+  }
+  const clientName = (document.getElementById('boqClientName')?.value || '').trim();
+  const clientPhone = (document.getElementById('boqClientPhone')?.value || '').trim();
+  const branch = (document.getElementById('boqBranch')?.value || '').trim();
+  const siteLocation = (document.getElementById('boqSiteLocation')?.value || '').trim();
+  const recipientPhone = (document.getElementById('boqRecipient')?.value || '919997778174').trim();
+  const today = new Date().toISOString().slice(0, 10);
+  const rows = [
+    ['A-ONE FIRE SAFETY SERVICES - QUOTATION / BOQ'],
+    ['Date', today],
+    ['Client / Company', clientName || 'N/A'],
+    ['Mobile Number', clientPhone || 'N/A'],
+    ['Branch', branch || 'N/A'],
+    ['Site Location', siteLocation || 'N/A'],
+    [],
+    ['S.No.', 'Category', 'Work / Item Description', 'Unit', 'Quantity']
+  ];
+  selectedItems.forEach((item, idx) => {
+    rows.push([idx + 1, item.cat.toUpperCase(), item.name, item.unit, item.qty]);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = [{ wch: 8 }, { wch: 16 }, { wch: 48 }, { wch: 12 }, { wch: 12 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Quotation');
+  const safeName = (clientName || 'Quotation').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const fileName = 'A-One_Fire_Safety_' + safeName + '_' + today + '.xlsx';
+  XLSX.writeFile(wb, fileName);
+  if (sendWhatsApp) {
+    const itemLines = selectedItems.map((it, i) => (i + 1) + '. ' + it.name + ' - ' + it.qty + ' ' + it.unit).join('\n');
+    const msg = 'Hello A-One Fire Safety Services,\nPlease find my Quotation / BOQ details:\n' +
+      (clientName ? 'Name/Company: ' + clientName + '\n' : '') +
+      (clientPhone ? 'Mobile: ' + clientPhone + '\n' : '') +
+      (branch ? 'Branch: ' + branch + '\n' : '') +
+      (siteLocation ? 'Site: ' + siteLocation + '\n' : '') +
+      '\nSelected Works:\n' + itemLines +
+      '\n\n(Note: Excel file ' + fileName + ' has been downloaded - please attach it here.)';
+    window.open('https://wa.me/' + recipientPhone + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+}
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
